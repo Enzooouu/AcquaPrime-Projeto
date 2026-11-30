@@ -684,3 +684,8 @@ address.nap { font-style: normal; }
   .faq-in .cab { position: sticky; top: 120px; }
   .pergunta h3 { font-size: 1.25rem; }
 }
+
+/* antes e depois: muda só arrastando; a entrada invisível fica só para o teclado */
+.comparar { cursor: ew-resize; }
+.comparar-range { pointer-events: none; }
+.comparar img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }

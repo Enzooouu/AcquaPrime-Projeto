@@ -113,9 +113,32 @@
   /* ---------- Antes e depois: arrastar ---------- */
   $$('[data-comparar]').forEach(box => {
     const r = $('[data-comparar-range]', box);
-    const set = (v) => { box.style.setProperty('--pos', v + '%'); box.style.setProperty('--p', v / 100); };
-    r.addEventListener('input', () => set(r.value));
-    set(r.value);
+    // a bolinha nunca sai da foto: limite = raio da bolinha + borda
+    const limites = () => { const w = box.clientWidth || 1; const m = (26 + 10) / w * 100; return [m, 100 - m]; };
+    const set = (v) => {
+      const [lo, hi] = limites();
+      v = Math.min(hi, Math.max(lo, v));
+      r.value = v;
+      box.style.setProperty('--pos', v + '%'); box.style.setProperty('--p', v / 100);
+    };
+    // só muda arrastando (tocar ou clicar na foto não muda nada); o teclado continua pelas setas
+    let x0 = null, v0 = 50, arrastou = false;
+    box.addEventListener('dragstart', (e) => e.preventDefault());
+    $$('img', box).forEach(i => { i.draggable = false; });
+    box.addEventListener('pointerdown', (e) => { x0 = e.clientX; v0 = parseFloat(r.value); arrastou = false; });
+    box.addEventListener('pointermove', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      if (!arrastou && Math.abs(dx) < 6) return;
+      if (!arrastou) { arrastou = true; try { box.setPointerCapture(e.pointerId); } catch (_) {} }
+      set(v0 + dx / box.clientWidth * 100);
+    });
+    const solta = () => { x0 = null; };
+    box.addEventListener('pointerup', solta);
+    box.addEventListener('pointercancel', solta);
+    r.addEventListener('input', () => set(parseFloat(r.value)));
+    addEventListener('resize', () => set(parseFloat(r.value)));
+    set(50);
   });
 
   /* ---------- Fotos: tocar para ampliar ---------- */
