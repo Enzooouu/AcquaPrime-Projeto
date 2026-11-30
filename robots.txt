@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://acquaprime-piscinas.cqua-rime--rojeto.workers.dev/sitemap.xml
+Sitemap: https://acquaprime-piscinas.pages.dev/sitemap.xml
