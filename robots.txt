@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://SEUDOMINIO.com.br/sitemap.xml
+Sitemap: https://acquaprime-piscinas.cqua-rime--rojeto.workers.dev/sitemap.xml
